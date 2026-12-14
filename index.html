@@ -1,0 +1,91 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BELIKX Calculator</title>
+
+    <!-- Стили -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#09090d">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="BELIKX">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+
+<body>
+
+    <main class="calculator">
+
+        <header>
+            <h1>BELIKX</h1>
+            <p>CALCULATOR</p>
+        </header>
+
+        <section class="display">
+            <div id="previous"></div>
+            <div id="current">0</div>
+        </section>
+
+        <section class="buttons">
+
+            <button data-action="clear" class="special">AC</button>
+            <button data-action="delete" class="special">⌫</button>
+            <button data-action="percent" class="special">%</button>
+            <button data-operator="/" class="operator">÷</button>
+
+            <button data-number="7">7</button>
+            <button data-number="8">8</button>
+            <button data-number="9">9</button>
+            <button data-operator="*" class="operator">×</button>
+
+            <button data-number="4">4</button>
+            <button data-number="5">5</button>
+            <button data-number="6">6</button>
+            <button data-operator="-" class="operator">−</button>
+
+            <button data-number="1">1</button>
+            <button data-number="2">2</button>
+            <button data-number="3">3</button>
+            <button data-operator="+" class="operator">+</button>
+
+            <button data-action="sign" class="special">±</button>
+            <button data-number="0">0</button>
+            <button data-action="decimal">.</button>
+            <button data-action="equals" class="equals">=</button>
+
+        </section>
+
+        <footer>
+            POWERED BY BELIKX
+        </footer>
+
+    </main>
+
+    <!-- Логика калькулятора -->
+    <script src="script.js"></script>
+
+    <!-- Регистрация Service Worker -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js")
+                    .then(() => {
+                        console.log("BELIKX PWA READY");
+                    })
+                    .catch((error) => {
+                        console.error("Service Worker error:", error);
+                    });
+            });
+        }
+    </script>
+
+</body>
+</html>
+```
